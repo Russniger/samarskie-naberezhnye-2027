@@ -137,6 +137,10 @@ box-shadow:inset 0 0 50px rgba(120,200,255,.35),inset 0 0 0 2px rgba(255,255,255
 .fin .mirror p.wish{font:700 clamp(19px,2.2vw,25px)/1.7 var(--b)}
 .fin .mirror p.end{margin-bottom:.2em}
 .stg video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}
+#vly{pointer-events:none;transition:opacity .45s ease;padding-top:clamp(26px,5vw,56px);background:linear-gradient(180deg,rgba(5,8,30,0),rgba(5,8,30,.70) 18%,rgba(5,8,30,.92) 36%,rgba(5,8,30,.95) 100%)}
+#vly p.on{font-size:clamp(18px,2.3vw,28px)}
+.full #vly p.on{font-size:clamp(26px,4.2vw,54px)}
+#vly.off{opacity:0}
 </style><link rel="stylesheet" href="quest.css">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sf" viewBox="-50 -50 100 100"><g fill="none" stroke="#f4fcff" stroke-width="6.5" stroke-linecap="round"><g id="sfa"><path d="M0 0V-46M0 -18L-11 -30M0 -18L11 -30M0 -32L-9 -42M0 -32L9 -42"/></g><use href="#sfa" transform="rotate(60)"/><use href="#sfa" transform="rotate(120)"/><use href="#sfa" transform="rotate(180)"/><use href="#sfa" transform="rotate(240)"/><use href="#sfa" transform="rotate(300)"/></g><circle r="5.5" fill="#fff"/></symbol></defs></svg>
@@ -153,7 +157,7 @@ box-shadow:inset 0 0 50px rgba(120,200,255,.35),inset 0 0 0 2px rgba(255,255,255
 <section class="pg strip" id="cards"><h2>Наши старые открытки</h2><div class="gw"><button class="ar prev" id="cl" aria-label="Назад">‹</button><div class="gal" id="gal2"></div><button class="ar next" id="cr" aria-label="Вперёд">›</button></div><p class="hint2">листайте открытки в сторону, потяните мышью или стрелками</p></section>
 
 <section class="pg" id="pesnya"><h2>Песня о нас</h2>
-<div class="card mirror"><div class="stg"><video id="vd" src="video/pesnya-o-nas.mp4" poster="video/poster.webp" preload="metadata" playsinline></video></div>
+<div class="card mirror"><div class="stg"><video id="vd" src="video/pesnya-o-nas.mp4" poster="video/poster.webp" preload="metadata" playsinline></video><div class="ly vly" id="vly"><p class="on">Нажмите «Открыть подарок»</p></div></div>
 <div class="ctl"><button id="vpl">▶ Открыть подарок</button><input type="range" id="vsk" min="0" max="1000" value="0" aria-label="Перемотка"><button id="vfs">⛶ На весь экран</button><span id="vtm">0:00</span></div></div></section>
 
 <section class="pg" id="song"><h2>Песня-поздравление</h2>
@@ -292,6 +296,49 @@ vd.onplay=()=>{au.pause();vpl.textContent='❚❚ Пауза'};vd.onpause=()=>{v
 au.addEventListener('play',()=>vd.pause());
 vd.ontimeupdate=vd.onloadedmetadata=()=>{if(vd.duration){$('#vtm').textContent=fm(vd.currentTime)+' / '+fm(vd.duration);$('#vsk').value=vd.currentTime/vd.duration*1000}};
 $('#vsk').oninput=e=>{if(vd.duration)vd.currentTime=e.target.value/1000*vd.duration};
+
+/* ---------- титры к ролику «Песня о нас»: слова песни, как в «Песне-поздравлении» ---------- */
+const VTXT=[
+[20.88,'На берегу великой Волги,','Где в небе тает солнца след,'],
+[28.05,'Мы вместе пишем нашу повесть —','Уже прекрасных восемь лет!'],
+[34.36,'Здесь Лиза, Оля и Марина,','И Юля — верные друзья,'],
+[41.56,'И бьются все сердца едино,','Ведь мы — огромная семья!'],
+[49.33,'На набережной праздник светит,','и чайки кружат над водой,'],
+[56.40,'Мы лучшие на целом свете,','сплочённые одной судьбой.'],
+[62.42,'Пусть ветер волжский напевает,','и радость льётся через край,'],
+[69.14,'Наш коллектив преград не знает,','работа здесь — цветущий рай!'],
+[78.07,'А рядом — рыцари порядка,','мужской сплочённый наш отряд,'],
+[84.22,'Метут дорожки без оглядки,','чтоб каждый гость был очень рад.'],
+[92.05,'Наш дворников состав прекрасный,','в их крепких лицах доброта,'],
+[99.03,'Труд ежедневный, ежечасный —','на берегах лишь чистота.'],
+[107.00,'На набережной праздник светит,','и чайки кружат над водой,'],
+[113.75,'Мы лучшие на целом свете,','сплочённые одной судьбой.'],
+[119.85,'Пусть ветер волжский напевает,','и радость льётся через край,'],
+[127.35,'Наш коллектив преград не знает,','работа здесь — цветущий рай!'],
+[135.75,'Наш Константин — оплот и совесть,','наш справедливый рулевой,'],
+[142.88,'Про нас напишет время повесть,','как за команду он горой.'],
+[149.77,'Добрее сердца не встречали,','он мудро правит кораблём,'],
+[156.43,'С ним не страшны нам все печали,','мы только к лучшему идём!'],
+[166.12,'На набережной праздник светит,','и чайки кружат над водой,'],
+[172.95,'Мы лучшие на целом свете,','сплочённые одной судьбой.'],
+[179.08,'Пусть ветер волжский напевает,','и радость льётся через край,'],
+[186.50,'Наш коллектив преград не знает,','работа здесь — цветущий рай!']
+];
+const vly=$('#vly'),VEND=194.9;let vlyState='';
+function vlyPaint(t,paused){
+  let k=-1;for(let i=0;i<VTXT.length;i++)if(VTXT[i][0]<=t)k=i;
+  let state='off',html='';
+  if(t<VEND){
+    if(k>=0){state='line'+k;html='<p class="on">'+VTXT[k][1]+'</p><p>'+VTXT[k][2]+'</p>'}
+    else {state=paused?(t>1?'paused':'idle'):'intro';
+      html='<p class="on">'+(state==='idle'?'Нажмите «Открыть подарок»':state==='paused'?'Пауза':'♪ Песня начинается… ♪')+'</p>'}
+  }
+  if(state===vlyState)return;
+  vlyState=state;vly.classList.toggle('off',state==='off');
+  if(state!=='off')vly.innerHTML=html;
+}
+(function vlyLoop(){vlyPaint(vd.currentTime||0,vd.paused);requestAnimationFrame(vlyLoop)})();
+
 $('#vfs').onclick=()=>{const c=$('#pesnya .card'),on=c.classList.toggle('full');document.body.classList.toggle('fs',on);
 $('#vfs').textContent=on?'✕ Выйти':'⛶ На весь экран';
 if(on){if(vd.paused)vd.play();if(c.requestFullscreen)c.requestFullscreen().catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()};
